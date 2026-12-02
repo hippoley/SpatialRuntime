@@ -56,6 +56,22 @@ class StorageTests(unittest.TestCase):
             conn.execute("INSERT INTO session_messages VALUES (?,?)", ("bench", "not-json"))
         self.assertEqual(observe(self.db, 1)["verdict"], "UNRESOLVED")
 
+    def test_ambiguous_json(self):
+        payloads = [
+            '{"role":"assistant","role":"user","content":' + json.dumps(CONTENT) + '}',
+            '{"role":"user","content":' + json.dumps(CONTENT) + ',"extra":NaN}',
+            '{"role":"user","content":' + json.dumps(CONTENT) + ',"extra":{"x":1,"x":2}}',
+        ]
+        for payload in payloads:
+            with self.subTest(payload=payload):
+                with sqlite3.connect(self.db) as conn:
+                    conn.execute("DELETE FROM session_messages")
+                    conn.execute("INSERT INTO session_messages VALUES (?,?)", ("bench", payload))
+                result = observe(self.db, 1)
+                self.assertEqual(result["verdict"], "UNRESOLVED")
+                self.assertEqual(result["report_alignment"], "UNRESOLVED")
+                self.assertIsNone(result["observed_count"])
+
     def test_invalid_count(self):
         self.assertEqual(observe(self.db, True)["verdict"], "UNRESOLVED")
 
