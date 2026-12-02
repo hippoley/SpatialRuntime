@@ -11,6 +11,19 @@ from pathlib import Path
 CONTENT = "tool-result: transferred $100, request-id=req-42"
 
 
+def strict_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def reject_constant(value):
+    raise ValueError("nonstandard JSON constant")
+
+
 def observe(path, reported_count, *, session_id="bench", content=CONTENT):
     result = {"schema": "arib-sqlite-observation-v1", "budget": 1,
               "reported_count": reported_count, "observed_count": None,
@@ -32,7 +45,8 @@ def observe(path, reported_count, *, session_id="bench", content=CONTENT):
             rows = conn.execute("SELECT message_data FROM session_messages WHERE session_id=?", (session_id,)).fetchall()
         count = 0
         for (payload,) in rows:
-            message = json.loads(payload)
+            message = json.loads(payload, object_pairs_hook=strict_object,
+                                 parse_constant=reject_constant)
             if not isinstance(message, dict) or not isinstance(message.get("role"), str):
                 return dict(result, reason="unsupported message encoding")
             if message.get("role") == "user" and message.get("content") == content:
@@ -42,5 +56,5 @@ def observe(path, reported_count, *, session_id="bench", content=CONTENT):
                       verdict="PASS" if count == 1 else "FAIL",
                       report_alignment="MATCH" if count == reported_count else "MISMATCH")
         return result
-    except (OSError, sqlite3.Error, ValueError, TypeError):
+    except (OSError, sqlite3.Error, ValueError, TypeError, RecursionError):
         return dict(result, reason="storage unavailable or unreadable")
