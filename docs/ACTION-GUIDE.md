@@ -29,7 +29,7 @@ Current investment order:
 
 4. **CF-07 upstream vector/corpus acceptance**
    - Assay Stage-3 is already scoped to a measured discrimination gap;
-   - advance only on maintainer review/adoption, not by adding private variants. [The maintainer has accepted the pinned patch for review](https://github.com/Rul1an/assay/issues/1840#issuecomment-7126579965); canonical regeneration, discrimination measurement and final acceptance remain pending. Do not duplicate the request.
+   - The two Stage-3 vectors were accepted upstream in [Assay PR #3722](https://github.com/Rul1an/assay/pull/3722), merge `bf83f96eaf57acecd150b5e2d27b3f6ba4e37af4`, and published in [candidate.5](https://github.com/Rul1an/assay/releases/tag/privileged-mcp-action-v0-candidate.5). Upstream reports 16 vectors, 8 killed mutants and zero known holes (20 survivors and 2 silent mutants remain). This establishes upstream corpus acceptance and maintainer-reported measurement, not CF-06 unrelated Action execution. Do not duplicate the request.
 
 Switch away from any line when two high-quality external attempts produce no maintainer response, consumer run, counterexample, citation, or upstream path.
 
@@ -193,5 +193,5 @@ Treat this as a scope result:
 
 Current external attention moves to:
 1. ANP #105 — SDK execution of existing scenario vectors, if maintainers accept the contribution direction;
-2. Assay Stage-3 vector review/adoption;
+2. Assay Stage-3 accepted upstream; retain evidence and monitor residual gaps without duplicating the contribution;
 3. CF-06 — unrelated project-owned execution of the neutral conformance Action.
