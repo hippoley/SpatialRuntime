@@ -2,11 +2,12 @@
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import shutil
+import importlib.metadata
 
 TOOLKIT = "6bf6a3b2126e9796a7848fb4d22dd3e9d3e2acfc"
 UPSTREAM = "4eb3aa9687211ba59921940d4a2ea097b6ff92b6"
@@ -32,12 +33,23 @@ def main():
     a = p.parse_args()
     t, u, out = (x.resolve() for x in (a.toolkit, a.upstream, a.output))
     for root, expected in [(t, TOOLKIT), (u, UPSTREAM)]:
-        assert run("git", "-C", str(root), "rev-parse", "HEAD").stdout.strip() == expected
-        assert not run("git", "-C", str(root), "status", "--porcelain").stdout.strip()
+        if run("git", "-C", str(root), "rev-parse", "HEAD").stdout.strip() != expected:
+            raise RuntimeError(f"incorrect revision: {root}")
+        if run("git", "-C", str(root), "status", "--porcelain").stdout.strip():
+            raise RuntimeError(f"dirty checkout: {root}")
     out.mkdir(parents=True, exist_ok=False)
+    with tempfile.TemporaryDirectory(prefix="spp-mutations-") as tmp:
+        isolated = Path(tmp) / "upstream"
+        shutil.copytree(u, isolated, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        experiment(t, isolated, out)
+
+
+def experiment(t, u, out):
     source = u / "reference/policy-server/src/spp/evaluator.py"
     original = source.read_bytes()
-    report = {"toolkit": TOOLKIT, "upstream": UPSTREAM, "runs": {}}
+    report = {"toolkit": TOOLKIT, "upstream": UPSTREAM, "python": sys.version,
+              "dependencies": {n: importlib.metadata.version(n) for n in ("PyYAML", "jsonschema", "referencing")},
+              "status": "incomplete", "runs": {}}
     inputs = out / "inputs.json"
     run(sys.executable, str(t/"toolkit.py"), "export", str(inputs))
     try:
@@ -64,6 +76,10 @@ def main():
                 "detecting_fixtures": [x["id"] for x in r["results"] if x["status"] == "fail"]}
             if name == "baseline" and r["failed"]:
                 raise RuntimeError("baseline failed; mutation experiment invalid")
+        report["status"] = "complete"
+    except Exception as exc:
+        report["error"] = str(exc)
+        raise
     finally:
         source.write_bytes(original)
         for cache in source.parent.glob("__pycache__/evaluator.*.pyc"):
