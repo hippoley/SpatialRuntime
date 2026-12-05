@@ -24,7 +24,7 @@ def check(cross=False, skipped=False):
         workflow_run_id=1, workflow_job_id=2, action_step_name=STEP,
         workflow_path=PATH, workflow_commit=SHA, spatialruntime_commit=REF,
         workflow_run_url=f"https://github.com/{REPO}/actions/runs/1")
-    run = dict(id=1, conclusion="success", head_sha=SHA, event="push",
+    run = dict(id=1, run_attempt=1, conclusion="success", head_sha=SHA, event="push",
                repository={"full_name":REPO}, path=PATH)
     blob = dict(encoding="base64", type="file",
                 content=base64.b64encode(source(cross).encode()).decode())
