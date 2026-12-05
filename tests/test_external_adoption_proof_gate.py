@@ -40,7 +40,7 @@ def entry():
 def fake_api(url):
     if "/actions/runs/" in url and "/jobs?" in url:
         return {"total_count": 1, "jobs": [{
-            "id": 99, "status": "completed", "conclusion": "success",
+            "id": 99, "name": "evidence", "status": "completed", "conclusion": "success",
             "head_sha": WORKFLOW_COMMIT,
             "steps": [{"name": "Check SpatialRuntime evidence",
                        "status": "completed", "conclusion": "success"}]}]}
@@ -50,7 +50,7 @@ def fake_api(url):
     if "/contents/" in url:
         return {"encoding": "base64", "type": "file",
                 "content": base64.b64encode(
-                    ("steps:\n  - name: Check SpatialRuntime evidence\n    uses: hippoley/SpatialRuntime/interop/conformance@" + REV + "\n").encode()
+                    ("jobs:\n  evidence:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check SpatialRuntime evidence\n        uses: hippoley/SpatialRuntime/interop/conformance@" + REV + "\n").encode()
                 ).decode()}
     raise AssertionError("unexpected API request")
 
@@ -75,7 +75,7 @@ class AdoptionGateTests(unittest.TestCase):
         e["adoption_claim"] = False
         self.assertEqual(p0._external_gate({"entries": [e]}), (False, []))
 
-    def test_real_successful_owned_workflow_can_close(self):
+    def test_mock_successful_owned_workflow_can_close(self):
         with patch.object(gate, "_fetch_json", side_effect=fake_api):
             closed, facts = p0._external_gate({"entries": [entry()]})
         self.assertTrue(closed)
@@ -186,7 +186,7 @@ class AdoptionGateTests(unittest.TestCase):
                   "          echo never-use-fake-action\n"
                   "          - name: Check SpatialRuntime evidence\n"
                   "            uses: hippoley/SpatialRuntime/interop/conformance@" + REV + "\n")
-        self.assertFalse(gate._source_has_named_action(source, "Check SpatialRuntime evidence", REV))
+        self.assertFalse(gate._source_has_named_action(source, "Check SpatialRuntime evidence", REV, "evidence"))
 
     def test_real_action_after_unrelated_multiline_shell_is_accepted(self):
         source = ("jobs:\n  evidence:\n    steps:\n"
@@ -195,14 +195,14 @@ class AdoptionGateTests(unittest.TestCase):
                   "          uses: hippoley/SpatialRuntime/interop/conformance@" + REV + "\n"
                   "      - name: Check SpatialRuntime evidence\n"
                   "        uses: hippoley/SpatialRuntime/interop/conformance@" + REV + "\n")
-        self.assertTrue(gate._source_has_named_action(source, "Check SpatialRuntime evidence", REV))
+        self.assertTrue(gate._source_has_named_action(source, "Check SpatialRuntime evidence", REV, "evidence"))
 
     def test_named_shell_step_with_scalar_action_reference_is_rejected(self):
         source = ("steps:\n"
                   "  - name: Check SpatialRuntime evidence\n"
                   "    run: >\n"
                   "      uses: hippoley/SpatialRuntime/interop/conformance@" + REV + "\n")
-        self.assertFalse(gate._source_has_named_action(source, "Check SpatialRuntime evidence", REV))
+        self.assertFalse(gate._source_has_named_action(source, "Check SpatialRuntime evidence", REV, "evidence"))
 
     def test_wrong_run_commit_stays_open(self):
         def changed(url):
