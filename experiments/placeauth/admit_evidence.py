@@ -74,5 +74,13 @@ def admit(root):
 def compare_admission(external, independent):
     left = admit(external)
     right = admit(independent)
-    return {"external": left, "independent": right,
+    environment = {}
+    try:
+        summaries = [json.loads((Path(root) / "summary.json").read_text(encoding="utf-8-sig"), object_pairs_hook=unique_object) for root in (external, independent)]
+        for key in ("python", "dependencies", "platform"):
+            a, b = (summary.get(key) for summary in summaries)
+            environment[key] = {"external": a, "independent": b, "match": a == b if a is not None and b is not None else None}
+    except (OSError, ValueError, TypeError, AttributeError):
+        environment = {"status": "unavailable"}
+    return {"environment": environment, "external": left, "independent": right,
             "admitted": left["admitted"] and right["admitted"]}
