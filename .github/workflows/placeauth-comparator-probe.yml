@@ -1,0 +1,23 @@
+name: PlaceAuth comparator controls
+on:
+  push:
+    branches: [experiment/placeauth-mutation-discrimination]
+    paths: [.github/workflows/placeauth-comparator-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch pinned evidence
+        run: |
+          git clone https://github.com/placeauth/spp-conformance-toolkit.git "$RUNNER_TEMP/toolkit"
+          git -C "$RUNNER_TEMP/toolkit" fetch origin pull/2/head
+          git -C "$RUNNER_TEMP/toolkit" checkout --detach 0e788a448fd956e3d2ba48c40896b8393029a652
+      - name: Run negative controls
+        run: python experiments/placeauth/probe_comparator.py "$RUNNER_TEMP/toolkit/research/mutation-discrimination"
