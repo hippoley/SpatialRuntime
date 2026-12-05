@@ -25,46 +25,61 @@ MAX_BYTES = 1000000
 BLOCK_SCALAR = re.compile(r"^(\s*)(?:[A-Za-z_][A-Za-z0-9_-]*):\s*[|>][+-]?\s*(?:#.*)?$")
 
 
-def _source_has_named_action(source: str, step_name: str, revision: str) -> bool:
-    """Fail closed outside simple unambiguous name/uses workflow-step syntax.
+def _source_has_named_action(source: str, step_name: str, revision: str, job_name: str = "") -> bool:
+    """Bind the step to a unique static job; unsupported YAML fails closed."""
+    try:
+        import yaml
+    except ImportError:
+        return False
 
-    This intentionally is not a general YAML parser. Unsupported or ambiguous
-    workflow syntax must not close the external-adoption gate.
-    """
-    original_lines = source.splitlines()
-    lines = []
-    scalar_indent = None
-    for line in original_lines:
-        indent = len(line) - len(line.lstrip(" "))
-        if scalar_indent is not None:
-            if not line.strip() or indent > scalar_indent:
-                lines.append("")
-                continue
-            scalar_indent = None
-        scalar = BLOCK_SCALAR.fullmatch(line)
-        if scalar:
-            scalar_indent = len(scalar.group(1))
-        lines.append(line)
+    class UniqueLoader(yaml.SafeLoader):
+        pass
 
-    candidates = []
-    for index, line in enumerate(lines):
-        match = re.fullmatch(r"(\s*)-\s*name:\s*['\"]?(.+?)['\"]?\s*", line)
-        if not match or match.group(2).strip("'\" ") != step_name:
-            continue
-        indent = len(match.group(1))
-        direct = []
-        for following in lines[index + 1:]:
-            if not following.strip():
-                continue
-            level = len(following) - len(following.lstrip(" "))
-            if level <= indent:
-                break
-            if level == indent + 2:
-                direct.append(following)
-        uses = [line for line in direct if re.match(r"^\s*uses:", line)]
-        runs = [line for line in direct if re.match(r"^\s*run:", line)]
-        candidates.append(len(uses) == 1 and not runs and revision in set(USE.findall(uses[0])))
-    return len(candidates) == 1 and candidates[0]
+    def mapping(loader, node):
+        result = {}
+        for key_node, value_node in node.value:
+            key = loader.construct_object(key_node)
+            if key in result:
+                raise ValueError("duplicate YAML key")
+            result[key] = loader.construct_object(value_node)
+        return result
+
+    UniqueLoader.add_constructor("tag:yaml.org,2002:map", mapping)
+    try:
+        if any(isinstance(token, (yaml.tokens.AnchorToken, yaml.tokens.AliasToken))
+               for token in yaml.scan(source)):
+            return False
+        document = yaml.load(source, Loader=UniqueLoader)
+        jobs = document.get("jobs") if isinstance(document, dict) else None
+        if not isinstance(jobs, dict) or not isinstance(job_name, str) or not job_name:
+            return False
+        candidates = []
+        for key, job in jobs.items():
+            if not isinstance(key, str) or not isinstance(job, dict):
+                return False
+            name = job.get("name", key)
+            if not isinstance(name, str) or "${{" in name or "strategy" in job or "uses" in job:
+                return False
+            if name == job_name:
+                candidates.append(job)
+        if len(candidates) != 1:
+            return False
+        steps = candidates[0].get("steps")
+        if not isinstance(steps, list):
+            return False
+        selected = []
+        for step in steps:
+            if not isinstance(step, dict):
+                return False
+            name = step.get("name", "")
+            if not isinstance(name, str) or "${{" in name:
+                return False
+            if name == step_name:
+                selected.append(step)
+        return (len(selected) == 1 and "run" not in selected[0]
+                and selected[0].get("uses") == f"hippoley/SpatialRuntime/interop/conformance@{revision}")
+    except (yaml.YAMLError, ValueError, TypeError, RecursionError):
+        return False
 
 
 class Unverified(Exception):
@@ -153,7 +168,7 @@ def check(consumer: object) -> tuple[bool, str]:
         selected = [step for step in steps if isinstance(step, dict) and step.get("name") == step_name]
         if len(selected) != 1 or selected[0].get("conclusion") != "success" or selected[0].get("status") != "completed":
             return False, "named action step was skipped, failed or ambiguous"
-        if not _source_has_named_action(raw.decode("utf-8"), step_name, ref):
+        if not _source_has_named_action(raw.decode("utf-8"), step_name, ref, job.get("name", "")):
             return False, "successful named step is not a direct pinned Action invocation in workflow source"
     except (Unverified, TypeError, ValueError, UnicodeError) as error:
         return False, f"external evidence could not be independently verified: {error}"
