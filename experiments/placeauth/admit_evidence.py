@@ -9,14 +9,28 @@ PINS = {"toolkit": "6bf6a3b2126e9796a7848fb4d22dd3e9d3e2acfc",
 RUNS = ("baseline", "M01", "M02", "M03")
 
 
-def admit(root, expected_cases):
-    """Expected case identities must come from the pinned toolkit, not either report."""
+# Derived from fixtures/cases.json at the pinned toolkit revision.
+EXPECTED = ["inheritance","nearest-deny","wildcard","conditional-missing","conditional-partial","conditional-satisfied","obligation-preserved","unrelated-inheritance","default-deny","document-order","context-fallback","actor-type","actor-attributes","opaque-space-id","unknown-space","unsupported-version","wildcard-request","cyclic-policy"]
+REJECTED = frozenset(["unknown-space","unsupported-version","wildcard-request","cyclic-policy"])
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def admit(root):
+    """Check evidence against the fixed toolkit case contract."""
     errors = []
-    expected = set(expected_cases)
+    expected = set(EXPECTED)
     if len(expected) != 18:
         raise ValueError("expected exactly 18 pinned case identities")
     def read(name):
-        return json.loads((Path(root) / name).read_text(encoding="utf-8-sig"))
+        return json.loads((Path(root) / name).read_text(encoding="utf-8-sig"), object_pairs_hook=unique_object)
     try:
         summary = read("summary.json")
         for key, value in PINS.items():
@@ -26,6 +40,8 @@ def admit(root, expected_cases):
             errors.append("incomplete experiment")
         for run in RUNS:
             results = read(f"{run}.results.json")
+            if not isinstance(results, dict):
+                raise ValueError("results must be an object")
             if set(results) != expected:
                 errors.append(f"{run}: case identity mismatch")
             seen = set()
@@ -33,7 +49,12 @@ def admit(root, expected_cases):
                 if not isinstance(value, dict):
                     errors.append(f"{run}/{case}: malformed result")
                     continue
-                if value.get("rejected") is True:
+                if case in REJECTED:
+                    if value != {"rejected": True} or value.get("rejected") is not True:
+                        errors.append(f"{run}/{case}: expected explicit rejection")
+                    continue
+                if "rejected" in value:
+                    errors.append(f"{run}/{case}: unexpected rejection")
                     continue
                 try:
                     identifier = UUID(value["decision_id"].removeprefix("urn:uuid:"))
@@ -50,9 +71,8 @@ def admit(root, expected_cases):
     return {"admitted": not errors, "errors": errors}
 
 
-def compare_admission(external, independent, expected_cases):
-    expected_cases = tuple(expected_cases)
-    left = admit(external, expected_cases)
-    right = admit(independent, expected_cases)
+def compare_admission(external, independent):
+    left = admit(external)
+    right = admit(independent)
     return {"external": left, "independent": right,
             "admitted": left["admitted"] and right["admitted"]}
