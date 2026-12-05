@@ -40,12 +40,12 @@ def entry():
 def fake_api(url):
     if "/actions/runs/" in url and "/jobs?" in url:
         return {"total_count": 1, "jobs": [{
-            "id": 99, "name": "evidence", "status": "completed", "conclusion": "success",
+            "id": 99, "run_id": 42, "name": "evidence", "status": "completed", "conclusion": "success",
             "head_sha": WORKFLOW_COMMIT,
             "steps": [{"name": "Check SpatialRuntime evidence",
                        "status": "completed", "conclusion": "success"}]}]}
     if "/actions/runs/" in url:
-        return {"conclusion": "success", "head_sha": WORKFLOW_COMMIT, "event": "push",
+        return {"id": 42, "run_attempt": 1, "conclusion": "success", "head_sha": WORKFLOW_COMMIT, "event": "push",
                 "repository": {"full_name": REPO}, "path": ".github/workflows/verify.yml"}
     if "/contents/" in url:
         return {"encoding": "base64", "type": "file",
@@ -203,6 +203,15 @@ class AdoptionGateTests(unittest.TestCase):
                   "    run: >\n"
                   "      uses: hippoley/SpatialRuntime/interop/conformance@" + REV + "\n")
         self.assertFalse(gate._source_has_named_action(source, "Check SpatialRuntime evidence", REV, "evidence"))
+
+    def test_wrong_job_run_stays_open(self):
+        def wrong_run(url):
+            value = fake_api(url)
+            if "/jobs?" in url:
+                value["jobs"][0]["run_id"] = 43
+            return value
+        with patch.object(gate, "_fetch_json", side_effect=wrong_run):
+            self.assertEqual(p0._external_gate({"entries": [entry()]}), (False, []))
 
     def test_wrong_run_commit_stays_open(self):
         def changed(url):
