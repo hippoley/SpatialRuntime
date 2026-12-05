@@ -16,7 +16,7 @@ def source(cross=False):
     if not cross:
         return "jobs:\n  actual:\n    runs-on: ubuntu-latest\n    steps:\n"+action
     return ("jobs:\n  actual:\n    runs-on: ubuntu-latest\n    steps:\n"
-            "      - name: ${{ 'Verify conformance' }}\n        run: echo unrelated\n"
+            "      - run: echo unrelated\n        name: Verify conformance\n"
             "  other:\n    if: false\n    runs-on: ubuntu-latest\n    steps:\n"+action)
 
 def check(cross=False, skipped=False):
