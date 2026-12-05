@@ -101,6 +101,8 @@ jobs:
           test "${{ steps.lifecycle_positive.outputs.lifecycle_result }}" = "PASS"
       - name: Validate neutral conformance catalog
         run: python interop/conformance/verify_catalog.py
+      - name: Verify external adoption job binding
+        run: python -m unittest discover -s interop/external-results -p test_job_binding.py -v
       - name: Guard against false P0 closure classifications
         run: python -m pytest -q docs/test_verify_p0_closure.py
       - name: Validate horizontal completeness and rejection cases
