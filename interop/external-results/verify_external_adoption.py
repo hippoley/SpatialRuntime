@@ -143,7 +143,10 @@ def check(consumer: object) -> tuple[bool, str]:
         raw = base64.b64decode(blob.get("content", ""), validate=False)
         if len(raw) > MAX_BYTES:
             return False, "workflow source too large"
-        jobs = _fetch_json(f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")
+        attempt = run.get("run_attempt")
+        if type(attempt) is not int or attempt < 1 or run.get("id") != run_id:
+            return False, "run attempt identity missing or mismatched"
+        jobs = _fetch_json(f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/attempts/{attempt}/jobs?per_page=100")
         if not isinstance(jobs, dict) or not isinstance(jobs.get("jobs"), list):
             return False, "external job execution metadata missing"
         if type(jobs.get("total_count")) is not int or jobs["total_count"] > len(jobs["jobs"]):
@@ -152,6 +155,8 @@ def check(consumer: object) -> tuple[bool, str]:
         if len(target) != 1:
             return False, "claimed job missing"
         job = target[0]
+        if job.get("run_id") != run_id or job.get("run_attempt", attempt) != attempt:
+            return False, "job run or attempt mismatch"
         if job.get("conclusion") != "success" or job.get("status") != "completed" or job.get("head_sha") != sha:
             return False, "claimed job was not completed successfully at the checked commit"
         steps = job.get("steps")
