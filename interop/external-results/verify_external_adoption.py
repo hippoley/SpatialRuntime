@@ -17,13 +17,8 @@ from urllib.parse import quote, urlparse
 REPOSITORY = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 REVISION = re.compile(r"^[0-9a-f]{40}$")
 WORKFLOW = re.compile(r"^\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml$")
-USE = re.compile(r"(?m)^\s*-?\s*uses:\s*['\"]?hippoley/SpatialRuntime/interop/conformance@([0-9a-f]{40})['\"]?\s*(?:#.*)?$")
+
 MAX_BYTES = 1000000
-
-# A string that looks like a YAML Action inside a shell block is NOT a
-# workflow step. Mask block scalar contents before searching for any step.
-BLOCK_SCALAR = re.compile(r"^(\s*)(?:[A-Za-z_][A-Za-z0-9_-]*):\s*[|>][+-]?\s*(?:#.*)?$")
-
 
 def _source_has_named_action(source: str, step_name: str, revision: str, job_name: str = "") -> bool:
     """Bind the step to a unique static job; unsupported YAML fails closed."""
@@ -148,9 +143,6 @@ def check(consumer: object) -> tuple[bool, str]:
         raw = base64.b64decode(blob.get("content", ""), validate=False)
         if len(raw) > MAX_BYTES:
             return False, "workflow source too large"
-        matches = set(USE.findall(raw.decode("utf-8")))
-        if ref not in matches:
-            return False, "external workflow does not pin declared SpatialRuntime Action revision"
         jobs = _fetch_json(f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")
         if not isinstance(jobs, dict) or not isinstance(jobs.get("jobs"), list):
             return False, "external job execution metadata missing"
