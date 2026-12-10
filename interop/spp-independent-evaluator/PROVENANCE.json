@@ -18,7 +18,8 @@
     "files": {
       "fixtures/cases.json": "6e652b8bcc5b4549d1cbc0d48832901b66114acc",
       "fixtures/policy.json": "8e5faf85e66dfe0f6218f037ad4e3ca3d2bad5ee"
-    }
+    },
+    "reference_baseline": "8d2cf74bf9513497535441f2f4103553b136d69f"
   },
   "independence_statement": "The evaluator source does not import, wrap, translate, or copy the PlaceAuth reference evaluator. Only the normative specification schemas and unchanged public fixture inputs are reused.",
   "profile_choice": "30-second fallback decision TTL is configurable and used only for fixture compatibility; it is not specified as a normative SPP 0.1 default.",
