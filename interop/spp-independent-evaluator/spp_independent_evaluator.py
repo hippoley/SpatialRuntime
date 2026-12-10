@@ -209,10 +209,22 @@ def validate_request(request: Any, spaces: dict[str, dict]) -> None:
             raise EvaluationError("context.time must include a timezone")
 
 
+def _json_scalar_equal(expected: Any, actual: Any) -> bool:
+    # Python considers True == 1; JSON booleans and numbers are distinct types.
+    if isinstance(expected, bool) or isinstance(actual, bool):
+        return isinstance(expected, bool) and isinstance(actual, bool) and expected is actual
+    if isinstance(expected, (int, float)) and isinstance(actual, (int, float)):
+        return expected == actual
+    return type(expected) is type(actual) and expected == actual
+
+
 def _attributes_match(selector: dict, actual: Any) -> bool:
     if not isinstance(actual, dict):
         return False
-    return all(key in actual and actual[key] == value for key, value in selector.items())
+    return all(
+        key in actual and _json_scalar_equal(value, actual[key])
+        for key, value in selector.items()
+    )
 
 
 def _rule_matches(rule: dict, request: dict) -> bool:
