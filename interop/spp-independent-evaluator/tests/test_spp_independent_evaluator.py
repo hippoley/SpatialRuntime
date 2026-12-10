@@ -166,5 +166,29 @@ class FixtureConformanceTests(unittest.TestCase):
         self.assertEqual(result["matched_space"], "root")
 
 
+    def test_full_output_differential_against_pinned_reference_baseline(self):
+        baseline = json.loads((FIXTURES / "reference-results.json").read_text(encoding="utf-8"))
+        cases = list(fixture_cases())
+        self.assertEqual(set(baseline), {case["id"] for case, _, _, _ in cases})
+
+        def normalize(result):
+            # Only generated identity and evaluation time are nondeterministic.
+            return {
+                key: value for key, value in result.items()
+                if key not in {"decision_id", "evaluated_at"}
+            }
+
+        for case, policy, request, grants in cases:
+            with self.subTest(case=case["id"]):
+                if case["expected"].get("rejected"):
+                    actual = {"rejected": True}
+                else:
+                    actual = evaluate(
+                        policy, request, grants,
+                        evaluated_at="2026-01-01T00:00:00Z",
+                    )
+                self.assertEqual(normalize(actual), normalize(baseline[case["id"]]))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
