@@ -40,3 +40,7 @@ A UUID URN is generated for decision_id. Reason text is descriptive and is not u
 - Are empty purpose selector arrays valid-but-never-matching or invalid policy authoring? The schema permits them; this implementation treats them as never matching.
 
 No open question is silently resolved by copying reference evaluator behavior.
+
+## Reference differential boundary
+
+The pinned toolkit reference-results artifact is used only as a post-implementation differential comparator. The differential test normalizes exactly two generated fields: decision_id and evaluated_at. It does not treat reference output as normative truth; any disagreement must be reviewed against the pinned SPP text. Full field parity is a tested interoperability result for this fixture set, not certification.
