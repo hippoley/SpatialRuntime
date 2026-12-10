@@ -190,5 +190,75 @@ class FixtureConformanceTests(unittest.TestCase):
                 self.assertEqual(normalize(actual), normalize(baseline[case["id"]]))
 
 
+    def test_actor_id_and_context_selector_combinations(self):
+        policy = {
+            "spp_version": "0.1", "policy_id": "urn:test:selectors", "policy_version": 1,
+            "authority": {"id": "urn:test:authority"}, "root_space": "root",
+            "spaces": [{"id": "root", "parent": None, "rules": [
+                {
+                    "action": {"family": "movement", "name": "enter"},
+                    "decision": "permit",
+                    "actor": {"ids": ["robot:1"]},
+                    "when": {
+                        "purpose": ["delivery", "maintenance"],
+                        "emergency": True,
+                        "attributes": {"zone": "red"},
+                    },
+                }
+            ]}],
+        }
+        request = {
+            "spp_version": "0.1", "request_id": "test:selector-combination",
+            "actor": {"id": "robot:1", "type": "delivery_robot"},
+            "space": "root", "action": {"family": "movement", "name": "enter"},
+            "context": {"purpose": "delivery", "emergency": True, "attributes": {"zone": "red"}},
+        }
+        self.assertEqual(evaluate(policy, request)["decision"], "permit")
+        request["context"]["purpose"] = "inspection"
+        self.assertEqual(evaluate(policy, request)["decision"], "deny")
+
+    def test_unknown_parent_and_duplicate_space_ids_fail_closed(self):
+        base = {
+            "spp_version": "0.1", "policy_id": "urn:test:graph", "policy_version": 1,
+            "authority": {"id": "urn:test:authority"}, "root_space": "root",
+            "spaces": [{"id": "root", "parent": None, "rules": []}],
+        }
+        request = {
+            "spp_version": "0.1", "request_id": "test:graph",
+            "actor": {"id": "robot:1", "type": "robot"}, "space": "root",
+            "action": {"family": "movement", "name": "enter"}, "context": {},
+        }
+        unknown_parent = copy.deepcopy(base)
+        unknown_parent["spaces"].append({"id": "child", "parent": "missing", "rules": []})
+        with self.assertRaises(EvaluationError):
+            evaluate(unknown_parent, request)
+        duplicate = copy.deepcopy(base)
+        duplicate["spaces"].append({"id": "root", "parent": None, "rules": []})
+        with self.assertRaises(EvaluationError):
+            evaluate(duplicate, request)
+
+    def test_nearest_scope_and_obligation_mutations_are_detectable(self):
+        _, policy, request, grants = next(
+            item for item in fixture_cases() if item[0]["id"] == "nearest-deny"
+        )
+        original = evaluate(policy, request, grants)
+        mutated = copy.deepcopy(policy)
+        next(space for space in mutated["spaces"] if space["id"] == "staff-room")["rules"] = []
+        changed = evaluate(mutated, request, grants)
+        self.assertEqual(original["decision"], "deny")
+        self.assertEqual(changed["decision"], "permit")
+
+        _, obligation_policy, obligation_request, obligation_grants = next(
+            item for item in fixture_cases() if item[0]["id"] == "obligation-preserved"
+        )
+        original_obligation = evaluate(obligation_policy, obligation_request, obligation_grants)
+        mutated_obligation = copy.deepcopy(obligation_policy)
+        service_desk = next(space for space in mutated_obligation["spaces"] if space["id"] == "service-desk")
+        service_desk["rules"][1]["obligations"] = []
+        changed_obligation = evaluate(mutated_obligation, obligation_request, obligation_grants)
+        self.assertEqual(len(original_obligation["obligations"]), 1)
+        self.assertEqual(changed_obligation["obligations"], [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
