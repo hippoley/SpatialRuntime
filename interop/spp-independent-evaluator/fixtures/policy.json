@@ -1,0 +1,24 @@
+{
+  "spp_version": "0.1", "policy_id": "urn:spp:fixture:library", "policy_version": 1,
+  "authority": {"id": "urn:spp:fixture:authority"}, "root_space": "library", "default_decision": "deny",
+  "spaces": [
+    {"id":"library","parent":null,"rules":[
+      {"action":{"family":"movement","name":"*"},"decision":"deny"},
+      {"action":{"family":"movement","name":"enter"},"decision":"permit","actor":{"types":["delivery_robot"]},"expires_in":60},
+      {"action":{"family":"data","name":"map_retain"},"decision":"deny"},
+      {"action":{"family":"sensing","name":"lidar"},"decision":"permit"}
+    ]},
+    {"id":"lobby","parent":"library","rules":[]},
+    {"id":"staff-room","parent":"library","rules":[{"action":{"family":"movement","name":"enter"},"decision":"deny"}]},
+    {"id":"service-desk","parent":"library","rules":[
+      {"action":{"family":"movement","name":"enter"},"decision":"conditional","requires":["escort","appointment"],"expires_in":20},
+      {"action":{"family":"sensing","name":"video_capture"},"decision":"permit","obligations":[{"type":"data.no_retention","value":true}]}
+    ]},
+    {"id":"reading-room","parent":"library","rules":[
+      {"action":{"family":"movement","name":"enter"},"decision":"deny","when":{"purpose":"maintenance"}},
+      {"action":{"family":"movement","name":"enter"},"decision":"permit","when":{"purpose":"maintenance"}},
+      {"action":{"family":"sensing","name":"lidar"},"decision":"deny","actor":{"attributes":{"mode":"quiet"}}}
+    ]},
+    {"id":"annex/opaque","parent":"lobby","rules":[]}
+  ]
+}

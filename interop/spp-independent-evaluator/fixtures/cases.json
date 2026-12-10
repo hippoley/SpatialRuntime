@@ -1,0 +1,23 @@
+{
+  "suite_version":"0.1.0",
+  "cases":[
+    {"id":"inheritance","section":"4.3-7","space":"lobby","family":"movement","name":"enter","expected":{"decision":"permit","matched_space":"library","expires_in":60}},
+    {"id":"nearest-deny","section":"4.7","space":"staff-room","family":"movement","name":"enter","expected":{"decision":"deny","matched_space":"staff-room"}},
+    {"id":"wildcard","section":"3.3,4.5","space":"lobby","family":"movement","name":"dock","expected":{"decision":"deny","matched_space":"library"}},
+    {"id":"conditional-missing","section":"4.8","space":"service-desk","family":"movement","name":"enter","expected":{"decision":"conditional","matched_space":"service-desk","requires":["escort","appointment"],"expires_in":20}},
+    {"id":"conditional-partial","section":"4.8","space":"service-desk","family":"movement","name":"enter","verified_authorizations":["escort"],"expected":{"decision":"conditional","matched_space":"service-desk","requires":["appointment"]}},
+    {"id":"conditional-satisfied","section":"4.8","space":"service-desk","family":"movement","name":"enter","verified_authorizations":["escort","appointment"],"expected":{"decision":"permit","matched_space":"service-desk","requires":[]}},
+    {"id":"obligation-preserved","section":"3.6","space":"service-desk","family":"sensing","name":"video_capture","expected":{"decision":"permit","matched_space":"service-desk","obligations":[{"type":"data.no_retention","value":true}]}},
+    {"id":"unrelated-inheritance","section":"4.7","space":"staff-room","family":"sensing","name":"lidar","expected":{"decision":"permit","matched_space":"library"}},
+    {"id":"default-deny","section":"4.9","space":"lobby","family":"sensing","name":"thermal","expected":{"decision":"deny","matched_space":null}},
+    {"id":"document-order","section":"4.6","space":"reading-room","family":"movement","name":"enter","context":{"purpose":"maintenance"},"expected":{"decision":"deny","matched_space":"reading-room"}},
+    {"id":"context-fallback","section":"4.4","space":"reading-room","family":"movement","name":"enter","context":{"purpose":"delivery"},"expected":{"decision":"permit","matched_space":"library"}},
+    {"id":"actor-type","section":"3.1,4.4","space":"lobby","family":"movement","name":"enter","actor":{"id":"fixture:other","type":"visitor"},"expected":{"decision":"deny","matched_space":"library"}},
+    {"id":"actor-attributes","section":"3.1,4.4","space":"reading-room","family":"sensing","name":"lidar","actor":{"id":"fixture:robot","type":"delivery_robot","attributes":{"mode":"quiet"}},"expected":{"decision":"deny","matched_space":"reading-room"}},
+    {"id":"opaque-space-id","section":"3.2","space":"annex/opaque","family":"movement","name":"enter","expected":{"decision":"permit","matched_space":"library"}},
+    {"id":"unknown-space","section":"4.2","space":"missing","family":"movement","name":"enter","expected":{"rejected":true}},
+    {"id":"unsupported-version","section":"7","space":"lobby","family":"movement","name":"enter","version":"0.9","expected":{"rejected":true}},
+    {"id":"wildcard-request","section":"3.3","space":"lobby","family":"movement","name":"*","expected":{"rejected":true}},
+    {"id":"cyclic-policy","section":"3.2","space":"lobby","family":"movement","name":"enter","policy_variant":"cycle","expected":{"rejected":true}}
+  ]
+}

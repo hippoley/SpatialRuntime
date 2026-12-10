@@ -1,0 +1,32 @@
+{
+  "research_status": "prototype",
+  "implementation_repository": "hippoley/SpatialRuntime",
+  "implementation_branch": "research/spp-independent-evaluator-20261210",
+  "base_commit": "3f1ad351bb4b12f2cff6a3943e2e7f61e0e78650",
+  "protocol": {
+    "repository": "placeauth/spatial-policy-protocol",
+    "commit": "4eb3aa9687211ba59921940d4a2ea097b6ff92b6",
+    "files": {
+      "schema/policy.schema.json": "2032be9101697bf66ca12a08c3c13598338f529a",
+      "schema/request.schema.json": "71b32658230d10082e16937dbea1084b45c43241",
+      "schema/decision.schema.json": "e3c4c9015559e0277a9e2d5df8f496b6b73bae52"
+    }
+  },
+  "toolkit": {
+    "repository": "placeauth/spp-conformance-toolkit",
+    "commit": "7003a19e67d3e8398382ee6f2c6e570aa1124fa5",
+    "files": {
+      "fixtures/cases.json": "6e652b8bcc5b4549d1cbc0d48832901b66114acc",
+      "fixtures/policy.json": "8e5faf85e66dfe0f6218f037ad4e3ca3d2bad5ee"
+    }
+  },
+  "independence_statement": "The evaluator source does not import, wrap, translate, or copy the PlaceAuth reference evaluator. Only the normative specification schemas and unchanged public fixture inputs are reused.",
+  "profile_choice": "30-second fallback decision TTL is configurable and used only for fixture compatibility; it is not specified as a normative SPP 0.1 default.",
+  "limitations": [
+    "not certification",
+    "no identity or credential verification",
+    "no signature or revocation verification",
+    "no transport or enforcement-point testing",
+    "no robot or physical-world execution"
+  ]
+}

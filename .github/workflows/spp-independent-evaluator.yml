@@ -1,0 +1,32 @@
+name: SPP independent evaluator
+on:
+  push:
+    branches:
+      - research/spp-independent-evaluator-20261210
+    paths:
+      - interop/spp-independent-evaluator/**
+      - .github/workflows/spp-independent-evaluator.yml
+  pull_request:
+    paths:
+      - interop/spp-independent-evaluator/**
+      - .github/workflows/spp-independent-evaluator.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile evaluator and tests
+        run: python -m py_compile interop/spp-independent-evaluator/spp_independent_evaluator.py interop/spp-independent-evaluator/tests/test_spp_independent_evaluator.py
+      - name: Install schema dependencies
+        run: python -m pip install -r interop/spp-independent-evaluator/requirements.txt
+      - name: Run evaluator tests
+        run: python -m unittest discover -s interop/spp-independent-evaluator/tests -v
