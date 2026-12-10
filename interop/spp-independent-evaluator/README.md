@@ -46,7 +46,7 @@ Likewise, matched_space, empty requires, and empty obligations are emitted for s
 
 ## Initial verification
 
-The initial local test run covers all 18 pinned cases plus additional checks for caller-supplied authorization strings, selector fallback, nearest-scope and document-order behavior, opaque space IDs, obligation preservation, configurable TTL, invalid parent graphs and a generated 40-level hierarchy.
+The initial test run covers all 18 pinned cases plus additional checks for caller-supplied authorization strings, selector fallback, nearest-scope and document-order behavior, opaque space IDs, obligation preservation, configurable TTL, invalid parent graphs and a generated 40-level hierarchy. A separate differential test compares every output field against the pinned reference-results artifact, normalizing only generated decision_id and evaluated_at values.
 
 The local test result is recorded in the change summary, but no GitHub Actions result is claimed until the branch workflow runs.
 
