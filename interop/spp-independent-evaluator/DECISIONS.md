@@ -7,7 +7,7 @@ This file separates normative requirements from implementation/profile choices.
 1. Policy hierarchy is resolved only through explicit parent references.
 2. Exactly one declared root must match root_space; all spaces must reach it; cycles and unknown parents fail closed.
 3. A request must name a concrete action; wildcard is permitted only in policy rules.
-4. Rule matching includes family/name, actor selectors and context selectors.
+4. Rule matching includes family/name, actor selectors and context selectors. Flat attribute equality is JSON-type-aware; a boolean is not treated as the number 0 or 1.
 5. Only selector-matching rules participate in precedence.
 6. Exact action name outranks same-family wildcard at the same space.
 7. Document order breaks ties of equal specificity at a space.
