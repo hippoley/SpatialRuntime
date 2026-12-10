@@ -260,5 +260,24 @@ class FixtureConformanceTests(unittest.TestCase):
         self.assertEqual(changed_obligation["obligations"], [])
 
 
+    def test_boolean_attributes_do_not_match_numeric_values(self):
+        policy = {
+            "spp_version": "0.1", "policy_id": "urn:test:typed-attributes", "policy_version": 1,
+            "authority": {"id": "urn:test:authority"}, "root_space": "root",
+            "spaces": [{"id": "root", "parent": None, "rules": [
+                {"action": {"family": "movement", "name": "enter"}, "decision": "permit",
+                 "actor": {"attributes": {"enabled": 1}}}
+            ]}],
+        }
+        request = {
+            "spp_version": "0.1", "request_id": "test:typed-attributes",
+            "actor": {"id": "robot:1", "type": "robot", "attributes": {"enabled": True}},
+            "space": "root", "action": {"family": "movement", "name": "enter"}, "context": {},
+        }
+        self.assertEqual(evaluate(policy, request)["decision"], "deny")
+        request["actor"]["attributes"]["enabled"] = 1
+        self.assertEqual(evaluate(policy, request)["decision"], "permit")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
