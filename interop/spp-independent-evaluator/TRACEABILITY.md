@@ -31,4 +31,4 @@ The section labels in cases.json are fixture annotations. The normative referenc
 
 The 18 cases are a bounded fixture set, not complete SPP 0.1 coverage. They do not exhaustively test multiple roots, orphan nodes, duplicate IDs, longer cycles, all selector combinations, emergency/context attributes, purpose arrays, all action families, malformed obligations, boundary TTL values, policy/request binding, decision expiry enforcement, credential verification, signatures, revocation, transport or physical execution.
 
-Generated cases should be added in a separate research layer. The existing 18 fixtures must remain unchanged unless a separately reviewed proposal explicitly changes them.
+Initial generated/adversarial checks now cover actor ID, purpose arrays, emergency/context attributes, unknown parents, duplicate space IDs, and sensitivity to nearest-scope and obligation mutations. Broader generated cases should still be added in a separate research layer. The existing 18 fixtures must remain unchanged unless a separately reviewed proposal explicitly changes them.
