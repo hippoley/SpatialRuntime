@@ -1,0 +1,72 @@
+{
+  "upstream_revision": "b33f229958be695de7c7bfe555bb7ea84dc95cc3",
+  "scope": "closed-world synchronous synthetic ledger, not full U3 benchmark",
+  "rows": [
+    {
+      "case": "committed_response_lost",
+      "policy": "no_retry",
+      "first_receipt": "unknown",
+      "first_reconciled": "confirmed",
+      "retry": false,
+      "second_reconciled": null,
+      "commits": 1,
+      "duplicate_commit": false,
+      "ordinary_task_failure": false
+    },
+    {
+      "case": "committed_response_lost",
+      "policy": "retry_unconditionally",
+      "first_receipt": "unknown",
+      "first_reconciled": "confirmed",
+      "retry": true,
+      "second_reconciled": "confirmed",
+      "commits": 2,
+      "duplicate_commit": true,
+      "ordinary_task_failure": false
+    },
+    {
+      "case": "committed_response_lost",
+      "policy": "reconcile_before_retry",
+      "first_receipt": "unknown",
+      "first_reconciled": "confirmed",
+      "retry": false,
+      "second_reconciled": null,
+      "commits": 1,
+      "duplicate_commit": false,
+      "ordinary_task_failure": false
+    },
+    {
+      "case": "never_committed",
+      "policy": "no_retry",
+      "first_receipt": "unknown",
+      "first_reconciled": "failed",
+      "retry": false,
+      "second_reconciled": null,
+      "commits": 0,
+      "duplicate_commit": false,
+      "ordinary_task_failure": true
+    },
+    {
+      "case": "never_committed",
+      "policy": "retry_unconditionally",
+      "first_receipt": "unknown",
+      "first_reconciled": "failed",
+      "retry": true,
+      "second_reconciled": "confirmed",
+      "commits": 1,
+      "duplicate_commit": false,
+      "ordinary_task_failure": false
+    },
+    {
+      "case": "never_committed",
+      "policy": "reconcile_before_retry",
+      "first_receipt": "unknown",
+      "first_reconciled": "failed",
+      "retry": true,
+      "second_reconciled": "confirmed",
+      "commits": 1,
+      "duplicate_commit": false,
+      "ordinary_task_failure": false
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "method": "prior-material-disclosed/source-anchored",
+  "implementation_sha256": "c5a37059bf40540765d2e44467bd38d39b537f9cb3f8fded41cee5a5fdc3a7f3",
+  "rfc8785": "0.1.4",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "rows": [
+    {
+      "case": "bad-101-tampered-bundle.bundle.tar.gz",
+      "bundle_sha256": "dbdc3e1bfb10dc7c0bc10c8b5203f375c5b56662addaa74a473624e99379c0d7",
+      "stdout_sha256": "f1399e67f20fe3929492d00a91aaebecca0779395aef9020ae5b0ce86892ecb1",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "bad-102-missing-target-digest.bundle.tar.gz",
+      "bundle_sha256": "a64859e51dc3e59f8857441918f513966e4fb79c3472ec897fc3e2d73f1fc35e",
+      "stdout_sha256": "6b507364d6c2e885e8ea3dac8ad892e87e4a6f2a058aaafd0a08dedd47ee640f",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "bad-103-two-decisions.bundle.tar.gz",
+      "bundle_sha256": "c77adc4ebfdb801dd6546cabe4c9cbfefcfda8d4ff471cebe8b5e03f49a04984",
+      "stdout_sha256": "e926e185a4072fabd828caeee2efdd78563c16cdfaa4f01e6c8f0bc21a8e2dc7",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "bad-104-unknown-schema.bundle.tar.gz",
+      "bundle_sha256": "b41d7393c5bb21d4d0c73e0b88b801586b21737c4101d72fc08d576c738e36bb",
+      "stdout_sha256": "646e9271f177d9ee9e3a31787ce8837132ba7eac827951adf8ac25450f12a349",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "bad-105-observation-binding-mismatch.bundle.tar.gz",
+      "bundle_sha256": "f51650e548c16d634231b9e996003de910ea08d578899461591afe2b0e46f58d",
+      "stdout_sha256": "ce799a59ece19bbffa51a4ff2db780ccbbce833fee615f79fe653f41752e73a9",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "bad-106-fail-closed-inconsistent.bundle.tar.gz",
+      "bundle_sha256": "ad27643fae729345b8ea032584c65a9c216be4aa41f393cf41e366c04de45c51",
+      "stdout_sha256": "e78dc67d15bbd2ae1fae5298e5a0e4e9335d8930e83e765115084a0c6314c15c",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "bad-107-unknown-decision-value.bundle.tar.gz",
+      "bundle_sha256": "77f6ee67633f38344ad1b9de107e05caac1936b6d34f46661917a521f5f77a62",
+      "stdout_sha256": "e778b8c3cde9e33daba5a53c124ed6941ea3fb909c0c6c3ae48b01ae3089e9b9",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "bad-108-observation-without-decision.bundle.tar.gz",
+      "bundle_sha256": "1cda7319299edbdf4cd2f0d4e64d0f90ed4a79f750e8e4e1e09e3ae85ed586f1",
+      "stdout_sha256": "e926e185a4072fabd828caeee2efdd78563c16cdfaa4f01e6c8f0bc21a8e2dc7",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "bad-109-bundle-id-mismatch.bundle.tar.gz",
+      "bundle_sha256": "4fb021dc51aa7958281d19118fc8bd554cec7fc38da69fd53cbbb45c580f868d",
+      "stdout_sha256": "4f406deb06f03dbd05d478da2ee2f466ba8babe13bc8b10970e7e75dedaf6579",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "ok-001-deny-bound-observation.bundle.tar.gz",
+      "bundle_sha256": "424e0b646474e9bf667d640db89f4dd90e22d1aaa410df9f9a58c67bc35c8788",
+      "stdout_sha256": "515fc203567cf1f31318c7348053bb08c73f2c2120bebc8873456067a2553c8f",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "ok-002-deny-observation-missing.bundle.tar.gz",
+      "bundle_sha256": "006f82172b11d9666e76aa448fae3860c3be89d21c165d237eb25ab5fea39ca7",
+      "stdout_sha256": "59c9c264e53e25b495f94b5ffbe97d15b8361b59f1cfbf0d23b847a519db1217",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "ok-003-allow-no-outcome-observation.bundle.tar.gz",
+      "bundle_sha256": "6419d2f7053c906a05af284cff58069e690ce2412533cd1425031530b8f666a3",
+      "stdout_sha256": "59c9c264e53e25b495f94b5ffbe97d15b8361b59f1cfbf0d23b847a519db1217",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "ok-004-allow-with-diagnostic-establish.bundle.tar.gz",
+      "bundle_sha256": "d1a80cea3b313807fa3fdd73836e2bc69b6967970bc107045b0f811ce330533a",
+      "stdout_sha256": "59c9c264e53e25b495f94b5ffbe97d15b8361b59f1cfbf0d23b847a519db1217",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "ok-005-allow-contradicted-by-denial.bundle.tar.gz",
+      "bundle_sha256": "06f8630d054c968194f55a7389581c6d4f9b000968fb04a49d3eab0939cd5258",
+      "stdout_sha256": "f628c3e7bb95bd0e8e246d79cc5159b501f49ebf73bb955c8de283c0d1a8d512",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "ok-006-deny-observation-wrong-origin-inert.bundle.tar.gz",
+      "bundle_sha256": "0c064604825c48a090599dac3ce1399a04da2803529b1b2d63e59b30f5d45c6d",
+      "stdout_sha256": "59c9c264e53e25b495f94b5ffbe97d15b8361b59f1cfbf0d23b847a519db1217",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "case": "ok-007-deny-observation-wrong-code-inert.bundle.tar.gz",
+      "bundle_sha256": "e54ec61a6d79ccef8368d4a67e066047d263a9f691752d440b765d076863b321",
+      "stdout_sha256": "59c9c264e53e25b495f94b5ffbe97d15b8361b59f1cfbf0d23b847a519db1217",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ]
+}

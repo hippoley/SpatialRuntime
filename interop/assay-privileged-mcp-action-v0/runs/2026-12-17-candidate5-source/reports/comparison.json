@@ -1,0 +1,88 @@
+{
+  "source_corpus_digest": "sha256:37f6b8689799543de97e89449090492e7f068a75ebcf8bb7c341b25403895ba5",
+  "freeze_sha256": "859cc57c971b7ba9abbc0a742fc787578b86b0d28488b0147d82ea30b30ba107",
+  "total": 16,
+  "matches": 16,
+  "rows": [
+    {
+      "id": "ok-001-deny-bound-observation",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "ok-002-deny-observation-missing",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "ok-003-allow-no-outcome-observation",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "ok-004-allow-with-diagnostic-establish",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "ok-005-allow-contradicted-by-denial",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "ok-006-deny-observation-wrong-origin-inert",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "ok-007-deny-observation-wrong-code-inert",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "bad-101-tampered-bundle",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "bad-102-missing-target-digest",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "bad-103-two-decisions",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "bad-104-unknown-schema",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "bad-105-observation-binding-mismatch",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "bad-106-fail-closed-inconsistent",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "bad-107-unknown-decision-value",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "bad-108-observation-without-decision",
+      "match": true,
+      "differences": {}
+    },
+    {
+      "id": "bad-109-bundle-id-mismatch",
+      "match": true,
+      "differences": {}
+    }
+  ]
+}
