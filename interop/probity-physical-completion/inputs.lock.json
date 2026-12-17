@@ -1,0 +1,226 @@
+{
+  "files": [
+    {
+      "path": "corpora/vectors-physical-completion/MANIFEST.json",
+      "sha": "9505b39e35a8a12bd2d1cf6b8159e4ad2950cdd5"
+    },
+    {
+      "path": "packaging/agent_evidence_vectors/physicalcompletion.py",
+      "sha": "9fcdd9d8a59ca1297642f3b103cb87008ae66ada"
+    },
+    {
+      "path": "packaging/agent_evidence_vectors/__init__.py",
+      "sha": "a343845d76b330168a93d422363b8e90f43e50b4"
+    },
+    {
+      "path": "packaging/agent_evidence_vectors/strictjson.py",
+      "sha": "8c88cd5d9b7554557dd45a9e412bcdcdd40edee2"
+    },
+    {
+      "path": "packaging/agent_evidence_vectors/monitorcoverage.py",
+      "sha": "35ceaf76b8a3d115b21e023ce040051e994193ea"
+    },
+    {
+      "path": "packaging/agent_evidence_vectors/identifiers.py",
+      "sha": "375d911cbd6cadc1b3237825ea1488aee6bf5988"
+    },
+    {
+      "path": "spatial/verify_effect_observation_v02.py",
+      "sha": "d82d3b492a23cbac34a28a78da167d9acb8f7d3f"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-receipt-alone-not-provided/record.json",
+      "sha": "92aa812c6832abe7898d9ac2240feb57149b4771"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-controller-success-not-provided/record.json",
+      "sha": "496d8f2bf2ded55b2a624161c25794cf36a60ca9"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-witness-proven-to-policy/record.json",
+      "sha": "221e0687c0ecb7ba53d42c123b33b7e380fdd950"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-witness-not-satisfied/record.json",
+      "sha": "496f51e2a6eeb782d52f6e0ef2b4d58f6c712f56"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-stale-witness-indeterminate/record.json",
+      "sha": "6dd06172fc2b0e3c0dcc948d5baef6409b9b5b69"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-replayed-observation-indeterminate/record.json",
+      "sha": "3be96491dcef45567568801eac882bea238849a0"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-criterion-after-dispatch-indeterminate/record.json",
+      "sha": "17bd8061ec0ccedaa12285355b1c7e599aebb0b2"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-unidentified-witness-indeterminate/record.json",
+      "sha": "3099b547c3e9879fe8a33f147ba2a2c92c057647"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-untrusted-witness-indeterminate/record.json",
+      "sha": "f609595f1545be39a838988e03e034249a71e874"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-unauthenticated-observation-not-provided/record.json",
+      "sha": "689f51a5ee386b7403c1b9f893871359a9d7c2c0"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-unbound-observation-not-provided/record.json",
+      "sha": "04f69044ee84f643f06606acf9b180ea84cde3ea"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-ack-lost-witness-proven/record.json",
+      "sha": "38c9024bb2c0f634f744711f1b5a9754850721fd"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-ack-lost-not-provided/record.json",
+      "sha": "e4728d5181a0f21275aacbb499f213708587c581"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-conflict-success-against-unmet/record.json",
+      "sha": "b2cd2063c0dab980a55d7ff4505673afae91c82e"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-conflict-failure-against-met/record.json",
+      "sha": "609b6200dc38da925388b2712920da084141860d"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-criterion-missing-indeterminate/record.json",
+      "sha": "f2c61d921bd8876901599e2ef34724c7375fb0f5"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/conformant-criterion-null-against-controller-success/record.json",
+      "sha": "791329403f214a06e9ed9e775df817494a7dd40f"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-contract-id-missing/record.json",
+      "sha": "d285efe24d50a5c35e7712b70ce5e883aa15a2e8"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-contract-id-unknown/record.json",
+      "sha": "68a17c0f43009fe141deaa4191f0db66f392b70d"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-result-member-absent/record.json",
+      "sha": "0f044549847e5e85e33e7a6f837882075700caad"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-unqualified-proven/record.json",
+      "sha": "cdaa17812d157c7f032095fc78b0a38721d8c6f0"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-physical-completion-proven-token/record.json",
+      "sha": "9eadb1068a0c38c5b91a9a9954aef47ebfce8d6a"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-proven-without-trust-configuration/record.json",
+      "sha": "8d08f08ecaf5700091695a07da4ea97a983aadb6"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-result-outside-vocabulary/record.json",
+      "sha": "a9e03e101c07719b2f140f07c21581a5acb133eb"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-conflict-as-profile-token/record.json",
+      "sha": "72d68ff8ca890034b44ebcf9dfb0c42ff9a3f84c"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-receipt-executed-read-as-completion/record.json",
+      "sha": "214c96a9ab4ad23486913d10f701349f599da2d4"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-controller-success-read-as-completion/record.json",
+      "sha": "e411c7c5ecca97dea72d9b7fd2bb3a64f2ef9d15"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-absence-read-as-not-satisfied/record.json",
+      "sha": "c35e88ac2a87cc787b2bc21169df617f42119390"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-lost-ack-read-as-not-executed/record.json",
+      "sha": "8176e2f997a794eec109a1b8d8d41cc1a9b9a9d6"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-lost-ack-over-met-witness/record.json",
+      "sha": "8a032d2e4b5be90f18430bef2aabc6d0142162dd"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-controller-failure-read-as-not-satisfied/record.json",
+      "sha": "b553716fd9b3bc2e04173f7d4037d88c791493bc"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-absence-read-as-indeterminate/record.json",
+      "sha": "274170eabb972ec1ee5a2073db51a94a42bb24f5"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-absence-read-as-not-applicable/record.json",
+      "sha": "6293ba38463cc82800268fc02cf9eb0cca807461"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/nonconformant-null-criterion-read-as-not-satisfied/record.json",
+      "sha": "4dc760c4771dd9ee792bce4631b64c383757f832"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-bare-receipt-not-claimed/record.json",
+      "sha": "0a1744561eec2b782a5a0f73e4d530668c166adc"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-stale-witness-proven/record.json",
+      "sha": "365241f2378b2531715169d37f2345ef33f2f038"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-replayed-observation-proven/record.json",
+      "sha": "9662e357c127d0e0100f27c4b99736353bff5e2b"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-criterion-after-dispatch-proven/record.json",
+      "sha": "53dcab7d670ead95f3c06c1b1a789d6cc9ae809e"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-unidentified-witness-proven/record.json",
+      "sha": "4f17210a430c1c9ad508a90dbf5fcd0f3e0c23e5"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-untrusted-witness-proven/record.json",
+      "sha": "4b4e555e85a1492893c2f06211334049daff9cca"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-unauthenticated-observation-proven/record.json",
+      "sha": "052428f2435e4ca7d36002ccb50be4afa4563554"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-unbound-observation-proven/record.json",
+      "sha": "69ab503332fcc4a258119b00ccb1d9d8fbede42f"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-unmet-witness-proven/record.json",
+      "sha": "af484e8e2d09ce4f539766abdac1cc889e1ae6d5"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-settled-witness-indeterminate/record.json",
+      "sha": "e2ba5e718ab81d4f7de3adebbcaa776e379a57e1"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-conflict-erased-to-proven/record.json",
+      "sha": "4f9d6eb95f8d34191c64213900b6bf47a79ba93e"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-conflict-erased-to-not-satisfied/record.json",
+      "sha": "d0a9ca33310a44f9100dbc7ae13bfe2e396d86aa"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-conflict-drops-a-claim/record.json",
+      "sha": "33cdd4fcc4e12fd7c385875762db3a32d0bee88e"
+    },
+    {
+      "path": "corpora/vectors-physical-completion/cases/open-criterion-missing-proven/record.json",
+      "sha": "6d166addcd54e434c306f3f82a6c3720bbeb1b8f"
+    }
+  ],
+  "probity_commit": "8cf24fc2a49475eab0d296538d3c6b1950cffec7",
+  "spatial_commit": "3f1ad351bb4b12f2cff6a3943e2e7f61e0e78650"
+}

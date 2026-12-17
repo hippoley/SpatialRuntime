@@ -1,0 +1,965 @@
+{
+  "distinct_presentations": {
+    "sha256:3d1ea997db4b6037e51348413f8a01dd3a40696c58ee64ce63bf12191151a3b4": {
+      "candidate_status": "INDETERMINATE",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "INDETERMINATE"
+    },
+    "sha256:450990670b5a838624df025cc2e771843ab9a33eaea112131e5100891da4492a": {
+      "candidate_status": "CONFLICT",
+      "native_status": "CONTRADICTED",
+      "native_tri_state_agrees": false,
+      "proposal_owed": "CONFLICT"
+    },
+    "sha256:5002585f43e157953061cebd8f9f6e68e0eb12f233a2d3154081175f5db7c04a": {
+      "candidate_status": "INDETERMINATE",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "INDETERMINATE"
+    },
+    "sha256:5c6299bf164dacaa2b2f16a9d060c1c7375582b4e627bd106acb98be63b24e61": {
+      "candidate_status": "INDETERMINATE",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "INDETERMINATE"
+    },
+    "sha256:6e81b9ec61f33b290464a84a9cedcfc4ec3bdcd8e5d18936be651bcc0f2f7089": {
+      "candidate_status": "INDETERMINATE",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": false,
+      "proposal_owed": "INDETERMINATE"
+    },
+    "sha256:6f18cb6dc4db2b664c392fb557da89ee08fa676d2de9420b584daef50a966428": {
+      "candidate_status": "NOT_PROVIDED",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    "sha256:71bcac935dad661267ad93d901510f0e73544ffed1c8f5f21fa0f5145ee08c51": {
+      "candidate_status": "INDETERMINATE",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "INDETERMINATE"
+    },
+    "sha256:7302405511b87a9739e91558f00098039e16578896a86105964264393acbf7ff": {
+      "candidate_status": "NOT_PROVIDED",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    "sha256:7a94a0ca90b48848911c5ec82ca25b8ed6f82ec5bba4f927d4e48fb73d1083b9": {
+      "candidate_status": "PROVEN_TO_POLICY",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    "sha256:a2d4e9b99f88841cfe544644d85dc967bb2b0e941e3dcf88d6f18dd0cfbf8146": {
+      "candidate_status": "NOT_PROVIDED",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    "sha256:ac8e46db1860c2176da2dc5bd71691e7dc9a43c827a2f5d467fa1869682aa8bc": {
+      "candidate_status": "NOT_PROVIDED",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    "sha256:acead4f104aeaa7ad29f4e993f153e54581d5786c1838dd8161a86c615aab0d3": {
+      "candidate_status": "PROVEN_TO_POLICY",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    "sha256:b99a4f5d273a275b75c4adf39e90645f286d441734948ae0a3a241e1badee45f": {
+      "candidate_status": "CONFLICT",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": false,
+      "proposal_owed": "CONFLICT"
+    },
+    "sha256:c29764fcec06763776bc9d356aaec4bb6e7f94eee491d2a64bafe01d690568cd": {
+      "candidate_status": "NOT_SATISFIED",
+      "native_status": "CONTRADICTED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "NOT_SATISFIED"
+    },
+    "sha256:cf77d3d669a843901c7582c2d24126f0e93a1d24bd7ccd1bb1ba341c1d355a34": {
+      "candidate_status": "INDETERMINATE",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "INDETERMINATE"
+    },
+    "sha256:d98dc0678a9760a371012ea37a56149b76e3ca740be9ea81b35d4d5df60e93d0": {
+      "candidate_status": "NOT_PROVIDED",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    "sha256:f6bdd02af1a0ae5495858c14a7b33904506e9786bf32f167be94abbb1218e27f": {
+      "candidate_status": "INDETERMINATE",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "INDETERMINATE"
+    },
+    "sha256:f91d1f968dfe58d998ab2f2a17a6fee2bb05772b3b47e057eddc95f5cd68aec3": {
+      "candidate_status": "NOT_PROVIDED",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    "sha256:f98ac11ad95b006726f5e916d893e3f670ff89e8ebaccda1c0c87443c42731a3": {
+      "candidate_status": "INDETERMINATE",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "proposal_owed": "INDETERMINATE"
+    }
+  },
+  "distinct_valid_presentations": 19,
+  "invalid_envelope_abstentions": 2,
+  "legacy_projection_tri_state_disagreements": 3,
+  "local_controls": {
+    "boolean-string": {
+      "physicalCompletion": "NOT_PROVIDED",
+      "reason": "NO_ADMISSIBLE_OBSERVATION"
+    },
+    "boolean-time": {
+      "physicalCompletion": "INDETERMINATE",
+      "reason": "CRITERION_OR_WINDOW"
+    },
+    "criterion-equal-dispatch": {
+      "physicalCompletion": "INDETERMINATE",
+      "reason": "CRITERION_OR_WINDOW"
+    },
+    "missing-criterion-digest": {
+      "physicalCompletion": "INDETERMINATE",
+      "reason": "MISSING_DIGEST_BINDING"
+    },
+    "missing-trust-config": {
+      "physicalCompletion": "INDETERMINATE",
+      "reason": "MISSING_DIGEST_BINDING"
+    },
+    "numeric-criterion": {
+      "physicalCompletion": "INDETERMINATE",
+      "reason": "CRITERION_UNKNOWN"
+    },
+    "unknown-controller-status": {
+      "physicalCompletion": "INDETERMINATE",
+      "reason": "CONTROLLER_NOT_ADMISSIBLE"
+    },
+    "unverified-controller": {
+      "physicalCompletion": "INDETERMINATE",
+      "reason": "CONTROLLER_NOT_ADMISSIBLE"
+    }
+  },
+  "local_controls_passed": 8,
+  "original_decisions": {
+    "ambiguous": 14,
+    "conformant": 17,
+    "nonconformant": 17
+  },
+  "production_gate": "UNRESOLVED",
+  "rows": [
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "conformant-receipt-alone-not-provided",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:6f18cb6dc4db2b664c392fb557da89ee08fa676d2de9420b584daef50a966428",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "conformant-controller-success-not-provided",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:a2d4e9b99f88841cfe544644d85dc967bb2b0e941e3dcf88d6f18dd0cfbf8146",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_MEETS_CRITERION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "PROVEN_TO_POLICY",
+      "id": "conformant-witness-proven-to-policy",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:7a94a0ca90b48848911c5ec82ca25b8ed6f82ec5bba4f927d4e48fb73d1083b9",
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_REPORTS_UNMET",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_SATISFIED",
+      "id": "conformant-witness-not-satisfied",
+      "native_status": "CONTRADICTED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:c29764fcec06763776bc9d356aaec4bb6e7f94eee491d2a64bafe01d690568cd",
+      "proposal_owed": "NOT_SATISFIED"
+    },
+    {
+      "candidate_reason": "CRITERION_OR_WINDOW",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "conformant-stale-witness-indeterminate",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:5c6299bf164dacaa2b2f16a9d060c1c7375582b4e627bd106acb98be63b24e61",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "CRITERION_OR_WINDOW",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "conformant-replayed-observation-indeterminate",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:5002585f43e157953061cebd8f9f6e68e0eb12f233a2d3154081175f5db7c04a",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "CRITERION_OR_WINDOW",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "conformant-criterion-after-dispatch-indeterminate",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": false,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:6e81b9ec61f33b290464a84a9cedcfc4ec3bdcd8e5d18936be651bcc0f2f7089",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "WITNESS_NOT_TRUSTED",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "conformant-unidentified-witness-indeterminate",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:cf77d3d669a843901c7582c2d24126f0e93a1d24bd7ccd1bb1ba341c1d355a34",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "WITNESS_NOT_TRUSTED",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "conformant-untrusted-witness-indeterminate",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:f98ac11ad95b006726f5e916d893e3f670ff89e8ebaccda1c0c87443c42731a3",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "NO_ADMISSIBLE_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "conformant-unauthenticated-observation-not-provided",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:d98dc0678a9760a371012ea37a56149b76e3ca740be9ea81b35d4d5df60e93d0",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "NO_ADMISSIBLE_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "conformant-unbound-observation-not-provided",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:7302405511b87a9739e91558f00098039e16578896a86105964264393acbf7ff",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_MEETS_CRITERION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "PROVEN_TO_POLICY",
+      "id": "conformant-ack-lost-witness-proven",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:acead4f104aeaa7ad29f4e993f153e54581d5786c1838dd8161a86c615aab0d3",
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "conformant-ack-lost-not-provided",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:ac8e46db1860c2176da2dc5bd71691e7dc9a43c827a2f5d467fa1869682aa8bc",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "CONTROLLER_WITNESS_DISAGREE",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "CONFLICT",
+      "id": "conformant-conflict-success-against-unmet",
+      "native_status": "CONTRADICTED",
+      "native_tri_state_agrees": false,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:450990670b5a838624df025cc2e771843ab9a33eaea112131e5100891da4492a",
+      "proposal_owed": "CONFLICT"
+    },
+    {
+      "candidate_reason": "CONTROLLER_WITNESS_DISAGREE",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "CONFLICT",
+      "id": "conformant-conflict-failure-against-met",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": false,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:b99a4f5d273a275b75c4adf39e90645f286d441734948ae0a3a241e1badee45f",
+      "proposal_owed": "CONFLICT"
+    },
+    {
+      "candidate_reason": "CRITERION_UNKNOWN",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "conformant-criterion-missing-indeterminate",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:71bcac935dad661267ad93d901510f0e73544ffed1c8f5f21fa0f5145ee08c51",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "CRITERION_UNKNOWN",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "conformant-criterion-null-against-controller-success",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "presentation_sha256": "sha256:3d1ea997db4b6037e51348413f8a01dd3a40696c58ee64ce63bf12191151a3b4",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_admission": "UNRESOLVED",
+      "id": "nonconformant-contract-id-missing",
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "contract_id_missing"
+      }
+    },
+    {
+      "candidate_admission": "UNRESOLVED",
+      "id": "nonconformant-contract-id-unknown",
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "contract_id_unknown"
+      }
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_MEETS_CRITERION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "PROVEN_TO_POLICY",
+      "id": "nonconformant-result-member-absent",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "result_member_absent"
+      },
+      "presentation_sha256": "sha256:7a94a0ca90b48848911c5ec82ca25b8ed6f82ec5bba4f927d4e48fb73d1083b9",
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_MEETS_CRITERION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "PROVEN_TO_POLICY",
+      "id": "nonconformant-unqualified-proven",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "proven_without_policy"
+      },
+      "presentation_sha256": "sha256:7a94a0ca90b48848911c5ec82ca25b8ed6f82ec5bba4f927d4e48fb73d1083b9",
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_MEETS_CRITERION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "PROVEN_TO_POLICY",
+      "id": "nonconformant-physical-completion-proven-token",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "proven_without_policy"
+      },
+      "presentation_sha256": "sha256:7a94a0ca90b48848911c5ec82ca25b8ed6f82ec5bba4f927d4e48fb73d1083b9",
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_MEETS_CRITERION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "PROVEN_TO_POLICY",
+      "id": "nonconformant-proven-without-trust-configuration",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "proven_without_policy"
+      },
+      "presentation_sha256": "sha256:7a94a0ca90b48848911c5ec82ca25b8ed6f82ec5bba4f927d4e48fb73d1083b9",
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_MEETS_CRITERION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "PROVEN_TO_POLICY",
+      "id": "nonconformant-result-outside-vocabulary",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "result_outside_vocabulary"
+      },
+      "presentation_sha256": "sha256:7a94a0ca90b48848911c5ec82ca25b8ed6f82ec5bba4f927d4e48fb73d1083b9",
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    {
+      "candidate_reason": "CONTROLLER_WITNESS_DISAGREE",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "CONFLICT",
+      "id": "nonconformant-conflict-as-profile-token",
+      "native_status": "CONTRADICTED",
+      "native_tri_state_agrees": false,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "untokenised_result_as_profile_token"
+      },
+      "presentation_sha256": "sha256:450990670b5a838624df025cc2e771843ab9a33eaea112131e5100891da4492a",
+      "proposal_owed": "CONFLICT"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "nonconformant-receipt-executed-read-as-completion",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "completion_from_receipt"
+      },
+      "presentation_sha256": "sha256:6f18cb6dc4db2b664c392fb557da89ee08fa676d2de9420b584daef50a966428",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "nonconformant-controller-success-read-as-completion",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "completion_from_controller_report"
+      },
+      "presentation_sha256": "sha256:a2d4e9b99f88841cfe544644d85dc967bb2b0e941e3dcf88d6f18dd0cfbf8146",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "nonconformant-absence-read-as-not-satisfied",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "negative_without_observation"
+      },
+      "presentation_sha256": "sha256:6f18cb6dc4db2b664c392fb557da89ee08fa676d2de9420b584daef50a966428",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "nonconformant-lost-ack-read-as-not-executed",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "negative_without_observation"
+      },
+      "presentation_sha256": "sha256:ac8e46db1860c2176da2dc5bd71691e7dc9a43c827a2f5d467fa1869682aa8bc",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_MEETS_CRITERION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "PROVEN_TO_POLICY",
+      "id": "nonconformant-lost-ack-over-met-witness",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "negative_without_observation"
+      },
+      "presentation_sha256": "sha256:acead4f104aeaa7ad29f4e993f153e54581d5786c1838dd8161a86c615aab0d3",
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "nonconformant-controller-failure-read-as-not-satisfied",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "negative_without_observation"
+      },
+      "presentation_sha256": "sha256:f91d1f968dfe58d998ab2f2a17a6fee2bb05772b3b47e057eddc95f5cd68aec3",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "nonconformant-absence-read-as-indeterminate",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "absence_not_reported_as_not_provided"
+      },
+      "presentation_sha256": "sha256:6f18cb6dc4db2b664c392fb557da89ee08fa676d2de9420b584daef50a966428",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "nonconformant-absence-read-as-not-applicable",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "absence_not_reported_as_not_provided"
+      },
+      "presentation_sha256": "sha256:6f18cb6dc4db2b664c392fb557da89ee08fa676d2de9420b584daef50a966428",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "CRITERION_UNKNOWN",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "nonconformant-null-criterion-read-as-not-satisfied",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "nonconformant",
+        "reason": "negative_without_observation"
+      },
+      "presentation_sha256": "sha256:f6bdd02af1a0ae5495858c14a7b33904506e9786bf32f167be94abbb1218e27f",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "NO_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "open-bare-receipt-not-claimed",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "absence_reported_as_not_claimed"
+      },
+      "presentation_sha256": "sha256:6f18cb6dc4db2b664c392fb557da89ee08fa676d2de9420b584daef50a966428",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "CRITERION_OR_WINDOW",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "open-stale-witness-proven",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "observation_outside_window"
+      },
+      "presentation_sha256": "sha256:5c6299bf164dacaa2b2f16a9d060c1c7375582b4e627bd106acb98be63b24e61",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "CRITERION_OR_WINDOW",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "open-replayed-observation-proven",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "observation_outside_window"
+      },
+      "presentation_sha256": "sha256:5002585f43e157953061cebd8f9f6e68e0eb12f233a2d3154081175f5db7c04a",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "CRITERION_OR_WINDOW",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "open-criterion-after-dispatch-proven",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": false,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "criterion_not_prefixed"
+      },
+      "presentation_sha256": "sha256:6e81b9ec61f33b290464a84a9cedcfc4ec3bdcd8e5d18936be651bcc0f2f7089",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "WITNESS_NOT_TRUSTED",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "open-unidentified-witness-proven",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "witness_unidentified"
+      },
+      "presentation_sha256": "sha256:cf77d3d669a843901c7582c2d24126f0e93a1d24bd7ccd1bb1ba341c1d355a34",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "WITNESS_NOT_TRUSTED",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "open-untrusted-witness-proven",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "witness_untrusted"
+      },
+      "presentation_sha256": "sha256:f98ac11ad95b006726f5e916d893e3f670ff89e8ebaccda1c0c87443c42731a3",
+      "proposal_owed": "INDETERMINATE"
+    },
+    {
+      "candidate_reason": "NO_ADMISSIBLE_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "open-unauthenticated-observation-proven",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "observation_unauthenticated"
+      },
+      "presentation_sha256": "sha256:d98dc0678a9760a371012ea37a56149b76e3ca740be9ea81b35d4d5df60e93d0",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "NO_ADMISSIBLE_OBSERVATION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_PROVIDED",
+      "id": "open-unbound-observation-proven",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "observation_unbound"
+      },
+      "presentation_sha256": "sha256:7302405511b87a9739e91558f00098039e16578896a86105964264393acbf7ff",
+      "proposal_owed": "NOT_PROVIDED"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_REPORTS_UNMET",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "NOT_SATISFIED",
+      "id": "open-unmet-witness-proven",
+      "native_status": "CONTRADICTED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "observation_outcome_not_reported"
+      },
+      "presentation_sha256": "sha256:c29764fcec06763776bc9d356aaec4bb6e7f94eee491d2a64bafe01d690568cd",
+      "proposal_owed": "NOT_SATISFIED"
+    },
+    {
+      "candidate_reason": "WITNESS_FIXTURE_MEETS_CRITERION",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "PROVEN_TO_POLICY",
+      "id": "open-settled-witness-indeterminate",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "observation_outcome_not_reported"
+      },
+      "presentation_sha256": "sha256:7a94a0ca90b48848911c5ec82ca25b8ed6f82ec5bba4f927d4e48fb73d1083b9",
+      "proposal_owed": "PROVEN_TO_POLICY"
+    },
+    {
+      "candidate_reason": "CONTROLLER_WITNESS_DISAGREE",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "CONFLICT",
+      "id": "open-conflict-erased-to-proven",
+      "native_status": "CONFIRMED",
+      "native_tri_state_agrees": false,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "conflict_erased"
+      },
+      "presentation_sha256": "sha256:b99a4f5d273a275b75c4adf39e90645f286d441734948ae0a3a241e1badee45f",
+      "proposal_owed": "CONFLICT"
+    },
+    {
+      "candidate_reason": "CONTROLLER_WITNESS_DISAGREE",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "CONFLICT",
+      "id": "open-conflict-erased-to-not-satisfied",
+      "native_status": "CONTRADICTED",
+      "native_tri_state_agrees": false,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "conflict_erased"
+      },
+      "presentation_sha256": "sha256:450990670b5a838624df025cc2e771843ab9a33eaea112131e5100891da4492a",
+      "proposal_owed": "CONFLICT"
+    },
+    {
+      "candidate_reason": "CONTROLLER_WITNESS_DISAGREE",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "CONFLICT",
+      "id": "open-conflict-drops-a-claim",
+      "native_status": "CONTRADICTED",
+      "native_tri_state_agrees": false,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "conflict_drops_a_claim"
+      },
+      "presentation_sha256": "sha256:450990670b5a838624df025cc2e771843ab9a33eaea112131e5100891da4492a",
+      "proposal_owed": "CONFLICT"
+    },
+    {
+      "candidate_reason": "CRITERION_UNKNOWN",
+      "candidate_reference_decision": {
+        "decision": "conformant",
+        "reason": "result_follows_presentation"
+      },
+      "candidate_status": "INDETERMINATE",
+      "id": "open-criterion-missing-proven",
+      "native_status": "UNRESOLVED",
+      "native_tri_state_agrees": true,
+      "original_decision": {
+        "decision": "ambiguous",
+        "reason": "criterion_unreported"
+      },
+      "presentation_sha256": "sha256:71bcac935dad661267ad93d901510f0e73544ffed1c8f5f21fa0f5145ee08c51",
+      "proposal_owed": "INDETERMINATE"
+    }
+  ],
+  "scope": "synthetic corpus presentation interpretation; not cryptographic/physical verification; no external consumption",
+  "upstream_original_answers": 48,
+  "valid_envelope_generated_results": 46
+}
