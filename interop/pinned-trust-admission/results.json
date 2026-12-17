@@ -1,0 +1,241 @@
+{
+  "candidate_cases": {
+    "casefold-effect": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "EXACT_BINDING_MISMATCH"
+    },
+    "casefold-source": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "EXACT_BINDING_MISMATCH"
+    },
+    "context_self_replacement": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "CONTEXT_PIN_MISMATCH"
+    },
+    "criterion-fixed-after-dispatch": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "INVALID_CRITERION_WINDOW"
+    },
+    "duplicate-key-revoked-first": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "DUPLICATE_KEY"
+    },
+    "duplicate-key-valid-first": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "DUPLICATE_KEY"
+    },
+    "duplicate_json_key_envelope": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "DUPLICATE_JSON_KEY"
+    },
+    "duplicate_json_key_signed": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "DUPLICATE_JSON_KEY"
+    },
+    "empty_signatures": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "SINGLE_SIGNATURE_REQUIRED"
+    },
+    "expired-key": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "KEY_NOT_CURRENT"
+    },
+    "expired-policy": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "POLICY_NOT_CURRENT"
+    },
+    "forged_key_hint": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "SIGNATURE_INVALID"
+    },
+    "future-attested": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "OBSERVATION_TIME_INVALID"
+    },
+    "invalid-boolean-time": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "INVALID_SIGNED_TIME"
+    },
+    "noncanonical_signature": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "INVALID_BASE64"
+    },
+    "payload_tamper": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "SIGNATURE_INVALID"
+    },
+    "policy_self_replacement": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "POLICY_PIN_MISMATCH"
+    },
+    "pre-dispatch-observation": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "OBSERVATION_TIME_INVALID"
+    },
+    "raw_evidence_tamper": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "EVIDENCE_DIGEST_MISMATCH"
+    },
+    "replay_different_context": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "SIGNED_CONTEXT_OR_POLICY_MISMATCH"
+    },
+    "revoked-key": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "KEY_REVOKED"
+    },
+    "self_signed_unknown_key": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "UNKNOWN_KEY"
+    },
+    "signed_negative": {
+      "admission": "ADMITTED",
+      "effect_status": "CONTRADICTED",
+      "production_authorized": false,
+      "reason": "PINNED_SIGNATURE_AND_BINDING_VALID"
+    },
+    "signed_unknown": {
+      "admission": "ADMITTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "PINNED_SIGNATURE_AND_BINDING_VALID"
+    },
+    "sqlite_readback_openssl_signature": {
+      "admission": "ADMITTED",
+      "effect_status": "CONFIRMED",
+      "production_authorized": false,
+      "reason": "PINNED_SIGNATURE_AND_BINDING_VALID"
+    },
+    "stale": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "STALE_EVIDENCE"
+    },
+    "unauthorized-scope": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "SIGNER_SCOPE_NOT_ALLOWED"
+    },
+    "unsigned_extra_key": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "UNEXPECTED_OR_MISSING_FIELDS"
+    },
+    "unsigned_registry_payload": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "UNEXPECTED_OR_MISSING_FIELDS"
+    },
+    "unsupported-verdict": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "INVALID_VERDICT"
+    },
+    "untrusted-kind": {
+      "admission": "UNRESOLVED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "NON_AUTHORITATIVE_KIND"
+    },
+    "wrong-attempt": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "EXACT_BINDING_MISMATCH"
+    },
+    "wrong-criterion": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "EXACT_BINDING_MISMATCH"
+    },
+    "wrong-evidence-id": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "EXACT_BINDING_MISMATCH"
+    },
+    "wrong-nonce": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "EXACT_BINDING_MISMATCH"
+    },
+    "wrong_type": {
+      "admission": "REJECTED",
+      "effect_status": "UNRESOLVED",
+      "production_authorized": false,
+      "reason": "UNSUPPORTED_PAYLOAD_TYPE"
+    }
+  },
+  "candidate_counts": {
+    "ADMITTED": 3,
+    "REJECTED": 23,
+    "UNRESOLVED": 10
+  },
+  "legacy_cases": {
+    "casefold_effect": "CONFIRMED",
+    "casefold_source": "CONFIRMED",
+    "revoked_then_valid": "UNRESOLVED",
+    "self_asserted_registry": "CONFIRMED",
+    "valid_then_revoked": "CONFIRMED"
+  },
+  "old_source_git_blob": "d82d3b492a23cbac34a28a78da167d9acb8f7d3f",
+  "openssl_signature_verified": true,
+  "production_authorized": false,
+  "scope": "local SQLite readback and bounded single-witness attestation; all keys ephemeral, no independent organization or physical effect",
+  "sqlite_observed_row": [
+    1,
+    "committed"
+  ],
+  "wall_clock_cli_exit": 0
+}
