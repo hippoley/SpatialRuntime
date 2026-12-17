@@ -1,0 +1,322 @@
+{
+  "upstream_commit": "c1eb592c175ad3adb2289319159ff096d64afabc",
+  "source_blob_pins": {
+    "bench/__init__.py": "2c8371906b83e5f6025b04c188546ee6e02e00ac",
+    "bench/core.py": "987ff155a102b51d799f1d54999d45b04af0de6e",
+    "bench/adapters.py": "897e9735ff9aec378b256cc68468b79ac28684ee",
+    "bench/s2_replay.py": "4e7e825b7de5646cbe2972176a5b7c24b7239508",
+    "bench/s3_concurrent_memory.py": "73cf1f0e7198bda2cc05c4ba8a748815e6bdf6b1",
+    "selftest.py": "bf0f9ea233a0b25244481f3e8de5c0fcf1e1f4b1",
+    "run_bench.py": "847a05d5586db244ffc57d194d6a578c18badd09"
+  },
+  "native_selftest": "SELFTEST OK: 4 checks held on good store; 16 defects/errors caught across 8 mutants",
+  "source_scope": "fake stores; no real SDK execution",
+  "harness_version": "0.2.0",
+  "schema_version": 2,
+  "cases": {
+    "native-good-fake": {
+      "input_origin": "native_emitter_fake_store",
+      "native_exit_or_simulated_observed_exit": 0,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "held"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "REPORTED_HELD",
+        "reason": "required_report_scope_complete"
+      }
+    },
+    "native-duplicate-fake": {
+      "input_origin": "native_emitter_fake_store",
+      "native_exit_or_simulated_observed_exit": 1,
+      "required_scope": [
+        [
+          "s2",
+          "bad-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "violated"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "REPORTED_VIOLATED",
+        "reason": "required_report_scope_complete"
+      }
+    },
+    "native-hang-fake": {
+      "input_origin": "native_emitter_fake_store",
+      "native_exit_or_simulated_observed_exit": 4,
+      "required_scope": [
+        [
+          "s2",
+          "hang-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "error"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "harness_error"
+      }
+    },
+    "native-held-plus-timeout": {
+      "input_origin": "native_emitter_fake_store",
+      "native_exit_or_simulated_observed_exit": 4,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ],
+        [
+          "s2",
+          "hang-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "held",
+        "error"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "harness_error"
+      }
+    },
+    "native-held-plus-skipped-exit-zero": {
+      "input_origin": "native_emitter_fake_store",
+      "native_exit_or_simulated_observed_exit": 0,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "held"
+      ],
+      "reported_skipped_adapters": [
+        "synthetic-unavailable"
+      ],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "skipped_or_unknown_adapter_coverage"
+      }
+    },
+    "native-empty": {
+      "input_origin": "native_emitter_fake_store",
+      "native_exit_or_simulated_observed_exit": 4,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [],
+      "reported_skipped_adapters": null,
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "no_report"
+      }
+    },
+    "native-held-plus-required-NA": {
+      "input_origin": "native_emitter_constructed_NA",
+      "native_exit_or_simulated_observed_exit": 0,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ],
+        [
+          "s2",
+          "hang-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "held",
+        "not_applicable"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "required_check_not_applicable"
+      }
+    },
+    "unknown-schema": {
+      "input_origin": "local_synthetic_mutation",
+      "native_exit_or_simulated_observed_exit": 0,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "held"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "unsupported_schema"
+      }
+    },
+    "duplicate-check": {
+      "input_origin": "local_synthetic_mutation",
+      "native_exit_or_simulated_observed_exit": 0,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "held",
+        "held"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "missing_unexpected_or_duplicate_check"
+      }
+    },
+    "missing-required-check": {
+      "input_origin": "local_synthetic_mutation",
+      "native_exit_or_simulated_observed_exit": 0,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ],
+        [
+          "s2",
+          "hang-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "held"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "missing_unexpected_or_duplicate_check"
+      }
+    },
+    "exit-status-mismatch": {
+      "input_origin": "local_synthetic_mutation",
+      "native_exit_or_simulated_observed_exit": 4,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "held"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "exit_report_mismatch"
+      }
+    },
+    "unknown-verdict": {
+      "input_origin": "local_synthetic_mutation",
+      "native_exit_or_simulated_observed_exit": 0,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "green"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "unknown_verdict"
+      }
+    },
+    "missing-harness-version": {
+      "input_origin": "local_synthetic_mutation",
+      "native_exit_or_simulated_observed_exit": 0,
+      "required_scope": [
+        [
+          "s2",
+          "good-fake",
+          "ARIB-REPLAY-001"
+        ]
+      ],
+      "verdicts": [
+        "held"
+      ],
+      "reported_skipped_adapters": [],
+      "receipt": {
+        "claim_ceiling": "producer_report_status_and_scope_only",
+        "producer_identity_authenticated": false,
+        "independent_sdk_reexecution": false,
+        "status": "UNRESOLVED",
+        "reason": "missing_harness_version"
+      }
+    }
+  }
+}
