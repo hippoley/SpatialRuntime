@@ -1,0 +1,50 @@
+name: Probity physical-completion v0.41.0 replay
+on:
+  push:
+    branches:
+      - research/probity-v041-release-replay-20261228
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Prepare trace
+        run: rm -f probity-trace.jsonl
+      - name: Replay pinned v0.41.0 release through our source-anchored verifier
+        id: replay
+        uses: probityai/agent-evidence-vectors@8089b1e6b0206152ed2cacd9cc17bb10807a588d # v0.41.0
+        env:
+          PROBITY_REPLAY_TRACE: ${{ github.workspace }}/probity-trace.jsonl
+        with:
+          corpus: vectors-physical-completion
+          verifier: python3 interop/probity-release-replay/judge.py
+          report-path: probity-report.json
+          artifact-name: probity-v041-native-report
+          retention-days: "90"
+          fail-on-no-vectors: "true"
+          fail-on-missing-case: "true"
+      - name: Require all 48 cases, matching corpus and 14 ambiguous decisions
+        env:
+          ACTION_RESULT: ${{ steps.replay.outputs.result }}
+          EXECUTED: ${{ steps.replay.outputs.executed }}
+        run: |
+          test "$ACTION_RESULT" = pass
+          test "$EXECUTED" = 48
+          python3 interop/probity-release-replay/check_report.py probity-report.json probity-trace.jsonl probity-receipt.json
+      - name: Preserve raw answer trace and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: probity-v041-answer-trace
+          path: |
+            probity-report.json
+            probity-trace.jsonl
+            probity-receipt.json
+          if-no-files-found: error
+          retention-days: 90

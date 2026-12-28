@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "conform": true,
+    "digest": true,
+    "distinct_case_ids": true,
+    "distinct_input_digests": true,
+    "executed": true,
+    "fail": true,
+    "no_reported_failures": true,
+    "three_way_counts": true,
+    "total": true,
+    "trace_count": true
+  },
+  "corpus_digest": "09939a5bf7c2752538c0452769c2135972dc3ab658e018f2b4fb1f2bc82876c2",
+  "decision_counts": {
+    "ambiguous": 14,
+    "conformant": 17,
+    "nonconformant": 17
+  },
+  "profile": "physical-completion-release-replay.v0.1",
+  "report_sha256": "613c0aaef54b00e61fb270ccbed9663a516e8755d6bae4500969060e9bc719dc",
+  "result": "PASS",
+  "scope": "source-anchored synthetic verdict replay; not production or independent adoption",
+  "trace_sha256": "f765350114cdbe7fa4eb745bd2b8d46fe189ed660ce564cfed355ac14d04e629",
+  "upstream_commit": "8089b1e6b0206152ed2cacd9cc17bb10807a588d",
+  "upstream_release": "v0.41.0"
+}

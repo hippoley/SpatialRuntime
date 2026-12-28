@@ -1,0 +1,20 @@
+{
+  "corpusDigest": "09939a5bf7c2752538c0452769c2135972dc3ab658e018f2b4fb1f2bc82876c2",
+  "failures": [],
+  "rail": "external",
+  "suite": "physical-completion/v1",
+  "totals": {
+    "conform": 48,
+    "fail": 0,
+    "suiteRefusals": 0,
+    "vectors": 48
+  },
+  "verifier": {
+    "command": [
+      "python3",
+      "interop/probity-release-replay/judge.py"
+    ],
+    "note": "source-anchored AEE consumer",
+    "vectorsExecuted": 48
+  }
+}
