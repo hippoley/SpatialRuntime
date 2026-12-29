@@ -1,0 +1,19 @@
+name: Revocation evidence monotonicity replay
+on:
+  push:
+    branches:
+      - research/community-boundary-replay-20261229
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Replay evidence removal boundary
+        run: python3 interop/revocation-boundary-replay/verify.py
+
