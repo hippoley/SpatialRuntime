@@ -1,0 +1,11 @@
+{
+  "with_live_witness": {
+    "revocation": {"agent": "agent:example", "reported_at": "2026-12-15T14:00:00Z"},
+    "sink_witness": {"live_across_revocation": true, "last_row_at": "2026-12-15T14:10:04Z", "observed_effects_after_revocation": 0}
+  },
+  "without_witness": {
+    "revocation": {"agent": "agent:example", "reported_at": "2026-12-15T14:00:00Z"},
+    "sink_witness": null
+  }
+}
+
